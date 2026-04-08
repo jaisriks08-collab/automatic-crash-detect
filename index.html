@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModeMind AI | Fashion Design Intelligence</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+    
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="mode">Mode</span><span class="mind">Mind</span> <span class="aiBadge">AI</span>
+        </div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#showcase">Showcase</a>
+            <a href="#pricing">Pricing</a>
+            <button class="nav-cta">Request Demo</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">AI-Powered<br>Fashion Design Intelligence</h1>
+            <p class="hero-subtitle">Transform trends into reality. Generate original, production-ready fashion designs tailored to your audience using dynamic AI insight.</p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="scrollToShowcase()">Generate Designs</button>
+                <button class="btn-secondary">Explore Features</button>
+            </div>
+        </div>
+        <!-- Background decorative elements -->
+        <div class="glow-orb top-left"></div>
+        <div class="glow-orb bottom-right"></div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">End-to-End Design Intelligence</h2>
+        <div class="feature-grid">
+            <div class="feature-card glass">
+                <div class="icon">📈</div>
+                <h3>Trend Analysis Engine</h3>
+                <p>Analyze global social media sentiment and market data in real-time to intercept emerging fashion trends.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="icon">✨</div>
+                <h3>AI Design Generator</h3>
+                <p>Produce infinite original silhouettes and patterns tailored to your target demographic instantly.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="icon">🧵</div>
+                <h3>Fabric & Feasibility</h3>
+                <p>Receive intelligent fabric recommendations with actual production feasibility and required yardage.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="icon">📏</div>
+                <h3>Sizing Intelligence</h3>
+                <p>Automated grading algorithms ensuring perfect fit recommendations across diverse demographics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Section (Demo interactive) -->
+    <section class="showcase" id="showcase">
+        <div class="showcase-header">
+            <h2 class="section-title">Design Showcase</h2>
+            <p>Experience the engine in real-time.</p>
+        </div>
+        
+        <div class="showcase-container">
+            <div class="generator-panel glass">
+                <h3>Generate a Collection</h3>
+                <div class="input-group">
+                    <label>Target Demographic</label>
+                    <select id="demo-gender">
+                        <option value="womenswear">Womenswear</option>
+                        <option value="menswear">Menswear</option>
+                        <option value="unisex">Unisex</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Season</label>
+                    <select id="demo-season">
+                        <option value="fall-winter">Fall/Winter 26</option>
+                        <option value="spring-summer">Spring/Summer 26</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Garment Type</label>
+                    <select id="demo-type">
+                        <option value="dress">Evening Dress</option>
+                        <option value="jacket">Trench Coat</option>
+                        <option value="top">Avant-garde Top</option>
+                    </select>
+                </div>
+                <button class="btn-generate" onclick="startGeneration()">Initialize AI Engine</button>
+            </div>
+
+            <div class="preview-panel">
+                <div class="status-overlay hide" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <p>ModeMind AI is synthesizing trends...</p>
+                </div>
+                
+                <div class="design-card glass drop-in" id="result-card">
+                    <div class="image-mockup">
+                        <div class="placeholder-img" id="design-image">
+                            <!-- Image will be injected here if generated -->
+                            Fashion Silhouette Ready
+                        </div>
+                    </div>
+                    <div class="design-details">
+                        <h4 id="result-title">Midnight Velvet Trench</h4>
+                        <div class="tags">
+                            <span class="tag">Womenswear</span>
+                            <span class="tag">Fall/Winter 26</span>
+                        </div>
+                        <ul class="specs">
+                            <li><strong>Material:</strong> <span id="res-fabric">Heavy Silk Blend / Velvet</span></li>
+                            <li><strong>Cost Est:</strong> <span id="res-price">$45 - $60 / meter</span></li>
+                            <li><strong>Required:</strong> <span id="res-meters">3.5 Meters</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Select Your Plan</h2>
+        <div class="pricing-grid">
+            <div class="price-card glass">
+                <h3>Starter</h3>
+                <div class="price">$49<span>/mo</span></div>
+                <ul>
+                    <li>100 AI Designs / month</li>
+                    <li>Basic Trend Insights</li>
+                    <li>Standard Fabric Data</li>
+                </ul>
+                <button class="btn-outline">Start Free Trial</button>
+            </div>
+            <div class="price-card glass feature-plan">
+                <div class="badge">Most Popular</div>
+                <h3>Pro Designer</h3>
+                <div class="price">$199<span>/mo</span></div>
+                <ul>
+                    <li>Unlimited Generations</li>
+                    <li>Advanced Market Sentiment</li>
+                    <li>Production Sourcing Links</li>
+                    <li>High-Res 3D Exports</li>
+                </ul>
+                <button class="btn-primary">Upgrade to Pro</button>
+            </div>
+            <div class="price-card glass">
+                <h3>Enterprise</h3>
+                <div class="price">Custom</div>
+                <ul>
+                    <li>Custom Model Training</li>
+                    <li>API Access</li>
+                    <li>Dedicated Account Manager</li>
+                    <li>White-label Reports</li>
+                </ul>
+                <button class="btn-outline">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="brand-col">
+                <div class="logo">ModeMind AI</div>
+                <p>The future of fashion design is driven by intelligence.</p>
+            </div>
+            <div class="links-col">
+                <h4>Platform</h4>
+                <a href="#">Features</a>
+                <a href="#">Showcase</a>
+                <a href="#">Pricing</a>
+            </div>
+            <div class="links-col">
+                <h4>Company</h4>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ModeMind AI. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
